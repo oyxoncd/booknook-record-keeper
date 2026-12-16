@@ -1,5 +1,6 @@
 // Book CRUD. Search, filters, sorting and paging run in the database (list_books).
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import type { TablesUpdate } from "@/integrations/supabase/types";
 import { BOOK_STATUSES } from "@/lib/constants";
 import { requireAuth } from "./auth.server";
 import {
@@ -161,7 +162,7 @@ export function updateBook(request: Request, id: string | undefined, partial: bo
     }
     const { data, error } = await supabaseAdmin
       .from("books")
-      .update(changes)
+      .update(changes as TablesUpdate<"books">)
       .eq("id", bookId)
       .select(BOOK_COLUMNS)
       .maybeSingle();

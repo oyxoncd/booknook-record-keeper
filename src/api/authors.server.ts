@@ -1,5 +1,6 @@
 // Author CRUD. An author who still has books cannot be deleted.
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import type { TablesUpdate } from "@/integrations/supabase/types";
 import { requireAuth } from "./auth.server";
 import { ApiError, PG_FOREIGN_KEY_VIOLATION, handle, isUuid, readBody, validate } from "./http.server";
 import { authorSchema } from "./validators";
@@ -103,7 +104,7 @@ export function updateAuthor(request: Request, id: string | undefined, partial: 
     }
     const { data, error } = await supabaseAdmin
       .from("authors")
-      .update(changes)
+      .update(changes as TablesUpdate<"authors">)
       .eq("id", authorId)
       .select(AUTHOR_COLUMNS)
       .maybeSingle();

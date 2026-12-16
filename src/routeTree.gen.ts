@@ -15,6 +15,12 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedAuthorsIndexRouteImport } from './routes/_authenticated/authors/index'
+import { Route as AuthenticatedAuthorsIdRouteImport } from './routes/_authenticated/authors/$id'
+import { Route as AuthenticatedAuthorsNewRouteImport } from './routes/_authenticated/authors/new'
+import { Route as AuthenticatedBooksIndexRouteImport } from './routes/_authenticated/books/index'
+import { Route as AuthenticatedBooksIdRouteImport } from './routes/_authenticated/books/$id'
+import { Route as AuthenticatedBooksNewRouteImport } from './routes/_authenticated/books/new'
 import { Route as ApiAuthLoginRouteImport } from './routes/api/auth/login'
 import { Route as ApiAuthMeRouteImport } from './routes/api/auth/me'
 import { Route as ApiAuthRegisterRouteImport } from './routes/api/auth/register'
@@ -23,6 +29,8 @@ import { Route as ApiAuthorsIdRouteImport } from './routes/api/authors/$id'
 import { Route as ApiBooksIndexRouteImport } from './routes/api/books/index'
 import { Route as ApiBooksIdRouteImport } from './routes/api/books/$id'
 import { Route as ApiDashboardStatsRouteImport } from './routes/api/dashboard/stats'
+import { Route as AuthenticatedAuthorsIdEditRouteImport } from './routes/_authenticated/authors/$id_.edit'
+import { Route as AuthenticatedBooksIdEditRouteImport } from './routes/_authenticated/books/$id_.edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -51,6 +59,37 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
 const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAuthorsIndexRoute =
+  AuthenticatedAuthorsIndexRouteImport.update({
+    id: '/authors/',
+    path: '/authors/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedAuthorsIdRoute = AuthenticatedAuthorsIdRouteImport.update({
+  id: '/authors/$id',
+  path: '/authors/$id',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAuthorsNewRoute = AuthenticatedAuthorsNewRouteImport.update({
+  id: '/authors/new',
+  path: '/authors/new',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedBooksIndexRoute = AuthenticatedBooksIndexRouteImport.update({
+  id: '/books/',
+  path: '/books/',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedBooksIdRoute = AuthenticatedBooksIdRouteImport.update({
+  id: '/books/$id',
+  path: '/books/$id',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedBooksNewRoute = AuthenticatedBooksNewRouteImport.update({
+  id: '/books/new',
+  path: '/books/new',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
@@ -93,6 +132,18 @@ const ApiDashboardStatsRoute = ApiDashboardStatsRouteImport.update({
   path: '/api/dashboard/stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAuthorsIdEditRoute =
+  AuthenticatedAuthorsIdEditRouteImport.update({
+    id: '/authors/$id_/edit',
+    path: '/authors/$id/edit',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedBooksIdEditRoute =
+  AuthenticatedBooksIdEditRouteImport.update({
+    id: '/books/$id_/edit',
+    path: '/books/$id/edit',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -100,14 +151,22 @@ export interface FileRoutesByFullPath {
   '/register': typeof RegisterRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/authors/$id': typeof AuthenticatedAuthorsIdRoute
+  '/authors/new': typeof AuthenticatedAuthorsNewRoute
+  '/books/$id': typeof AuthenticatedBooksIdRoute
+  '/books/new': typeof AuthenticatedBooksNewRoute
   '/api/auth/login': typeof ApiAuthLoginRoute
   '/api/auth/me': typeof ApiAuthMeRoute
   '/api/auth/register': typeof ApiAuthRegisterRoute
   '/api/authors/$id': typeof ApiAuthorsIdRoute
   '/api/books/$id': typeof ApiBooksIdRoute
   '/api/dashboard/stats': typeof ApiDashboardStatsRoute
+  '/authors/': typeof AuthenticatedAuthorsIndexRoute
+  '/books/': typeof AuthenticatedBooksIndexRoute
   '/api/authors/': typeof ApiAuthorsIndexRoute
   '/api/books/': typeof ApiBooksIndexRoute
+  '/authors/$id/edit': typeof AuthenticatedAuthorsIdEditRoute
+  '/books/$id/edit': typeof AuthenticatedBooksIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -115,14 +174,22 @@ export interface FileRoutesByTo {
   '/register': typeof RegisterRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/authors/$id': typeof AuthenticatedAuthorsIdRoute
+  '/authors/new': typeof AuthenticatedAuthorsNewRoute
+  '/books/$id': typeof AuthenticatedBooksIdRoute
+  '/books/new': typeof AuthenticatedBooksNewRoute
   '/api/auth/login': typeof ApiAuthLoginRoute
   '/api/auth/me': typeof ApiAuthMeRoute
   '/api/auth/register': typeof ApiAuthRegisterRoute
   '/api/authors/$id': typeof ApiAuthorsIdRoute
   '/api/books/$id': typeof ApiBooksIdRoute
   '/api/dashboard/stats': typeof ApiDashboardStatsRoute
+  '/authors': typeof AuthenticatedAuthorsIndexRoute
+  '/books': typeof AuthenticatedBooksIndexRoute
   '/api/authors': typeof ApiAuthorsIndexRoute
   '/api/books': typeof ApiBooksIndexRoute
+  '/authors/$id/edit': typeof AuthenticatedAuthorsIdEditRoute
+  '/books/$id/edit': typeof AuthenticatedBooksIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -132,14 +199,22 @@ export interface FileRoutesById {
   '/register': typeof RegisterRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/authors/$id': typeof AuthenticatedAuthorsIdRoute
+  '/_authenticated/authors/new': typeof AuthenticatedAuthorsNewRoute
+  '/_authenticated/books/$id': typeof AuthenticatedBooksIdRoute
+  '/_authenticated/books/new': typeof AuthenticatedBooksNewRoute
   '/api/auth/login': typeof ApiAuthLoginRoute
   '/api/auth/me': typeof ApiAuthMeRoute
   '/api/auth/register': typeof ApiAuthRegisterRoute
   '/api/authors/$id': typeof ApiAuthorsIdRoute
   '/api/books/$id': typeof ApiBooksIdRoute
   '/api/dashboard/stats': typeof ApiDashboardStatsRoute
+  '/_authenticated/authors/': typeof AuthenticatedAuthorsIndexRoute
+  '/_authenticated/books/': typeof AuthenticatedBooksIndexRoute
   '/api/authors/': typeof ApiAuthorsIndexRoute
   '/api/books/': typeof ApiBooksIndexRoute
+  '/_authenticated/authors/$id_/edit': typeof AuthenticatedAuthorsIdEditRoute
+  '/_authenticated/books/$id_/edit': typeof AuthenticatedBooksIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -149,14 +224,22 @@ export interface FileRouteTypes {
     | '/register'
     | '/dashboard'
     | '/profile'
+    | '/authors/$id'
+    | '/authors/new'
+    | '/books/$id'
+    | '/books/new'
     | '/api/auth/login'
     | '/api/auth/me'
     | '/api/auth/register'
     | '/api/authors/$id'
     | '/api/books/$id'
     | '/api/dashboard/stats'
+    | '/authors/'
+    | '/books/'
     | '/api/authors/'
     | '/api/books/'
+    | '/authors/$id/edit'
+    | '/books/$id/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -164,14 +247,22 @@ export interface FileRouteTypes {
     | '/register'
     | '/dashboard'
     | '/profile'
+    | '/authors/$id'
+    | '/authors/new'
+    | '/books/$id'
+    | '/books/new'
     | '/api/auth/login'
     | '/api/auth/me'
     | '/api/auth/register'
     | '/api/authors/$id'
     | '/api/books/$id'
     | '/api/dashboard/stats'
+    | '/authors'
+    | '/books'
     | '/api/authors'
     | '/api/books'
+    | '/authors/$id/edit'
+    | '/books/$id/edit'
   id:
     | '__root__'
     | '/'
@@ -180,14 +271,22 @@ export interface FileRouteTypes {
     | '/register'
     | '/_authenticated/dashboard'
     | '/_authenticated/profile'
+    | '/_authenticated/authors/$id'
+    | '/_authenticated/authors/new'
+    | '/_authenticated/books/$id'
+    | '/_authenticated/books/new'
     | '/api/auth/login'
     | '/api/auth/me'
     | '/api/auth/register'
     | '/api/authors/$id'
     | '/api/books/$id'
     | '/api/dashboard/stats'
+    | '/_authenticated/authors/'
+    | '/_authenticated/books/'
     | '/api/authors/'
     | '/api/books/'
+    | '/_authenticated/authors/$id_/edit'
+    | '/_authenticated/books/$id_/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -249,6 +348,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProfileRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/authors/': {
+      id: '/_authenticated/authors/'
+      path: '/authors'
+      fullPath: '/authors/'
+      preLoaderRoute: typeof AuthenticatedAuthorsIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/authors/$id': {
+      id: '/_authenticated/authors/$id'
+      path: '/authors/$id'
+      fullPath: '/authors/$id'
+      preLoaderRoute: typeof AuthenticatedAuthorsIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/authors/new': {
+      id: '/_authenticated/authors/new'
+      path: '/authors/new'
+      fullPath: '/authors/new'
+      preLoaderRoute: typeof AuthenticatedAuthorsNewRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/books/': {
+      id: '/_authenticated/books/'
+      path: '/books'
+      fullPath: '/books/'
+      preLoaderRoute: typeof AuthenticatedBooksIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/books/$id': {
+      id: '/_authenticated/books/$id'
+      path: '/books/$id'
+      fullPath: '/books/$id'
+      preLoaderRoute: typeof AuthenticatedBooksIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/books/new': {
+      id: '/_authenticated/books/new'
+      path: '/books/new'
+      fullPath: '/books/new'
+      preLoaderRoute: typeof AuthenticatedBooksNewRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/api/auth/login': {
       id: '/api/auth/login'
       path: '/api/auth/login'
@@ -305,17 +446,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDashboardStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/authors/$id_/edit': {
+      id: '/_authenticated/authors/$id_/edit'
+      path: '/authors/$id/edit'
+      fullPath: '/authors/$id/edit'
+      preLoaderRoute: typeof AuthenticatedAuthorsIdEditRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/books/$id_/edit': {
+      id: '/_authenticated/books/$id_/edit'
+      path: '/books/$id/edit'
+      fullPath: '/books/$id/edit'
+      preLoaderRoute: typeof AuthenticatedBooksIdEditRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
 interface AuthenticatedRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedAuthorsIdRoute: typeof AuthenticatedAuthorsIdRoute
+  AuthenticatedAuthorsNewRoute: typeof AuthenticatedAuthorsNewRoute
+  AuthenticatedBooksIdRoute: typeof AuthenticatedBooksIdRoute
+  AuthenticatedBooksNewRoute: typeof AuthenticatedBooksNewRoute
+  AuthenticatedAuthorsIndexRoute: typeof AuthenticatedAuthorsIndexRoute
+  AuthenticatedBooksIndexRoute: typeof AuthenticatedBooksIndexRoute
+  AuthenticatedAuthorsIdEditRoute: typeof AuthenticatedAuthorsIdEditRoute
+  AuthenticatedBooksIdEditRoute: typeof AuthenticatedBooksIdEditRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedAuthorsIdRoute: AuthenticatedAuthorsIdRoute,
+  AuthenticatedAuthorsNewRoute: AuthenticatedAuthorsNewRoute,
+  AuthenticatedBooksIdRoute: AuthenticatedBooksIdRoute,
+  AuthenticatedBooksNewRoute: AuthenticatedBooksNewRoute,
+  AuthenticatedAuthorsIndexRoute: AuthenticatedAuthorsIndexRoute,
+  AuthenticatedBooksIndexRoute: AuthenticatedBooksIndexRoute,
+  AuthenticatedAuthorsIdEditRoute: AuthenticatedAuthorsIdEditRoute,
+  AuthenticatedBooksIdEditRoute: AuthenticatedBooksIdEditRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
